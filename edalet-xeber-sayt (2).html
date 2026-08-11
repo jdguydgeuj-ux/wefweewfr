@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ədalət Xəbər — Rəsmi Hüquq və Ədliyyə Xəbərləri Portalı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#12233F;
+    --navy-2:#1C3557;
+    --gold:#A9812F;
+    --gold-light:#C9A860;
+    --paper:#F6F4EF;
+    --ink:#1A1A1A;
+    --muted:#6B6F76;
+    --line:#E1DDD3;
+    --white:#FFFFFF;
+    --danger:#A5372E;
+    --radius:2px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--paper); color:var(--ink); font-family:'Inter', sans-serif; line-height:1.5;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block; object-fit:cover;}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 24px;}
+  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-weight:600;}
+  h1,h2,h3,h4{font-family:'Fraunces', serif; font-weight:600; color:var(--navy); line-height:1.18;}
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+  @media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important;} }
+  button{font-family:'Inter'; cursor:pointer;}
+
+  /* ===== Utility bar ===== */
+  .utility{background:var(--navy); color:rgba(255,255,255,.72); font-family:'IBM Plex Mono', monospace; font-size:12px;}
+  .utility .wrap{display:flex; justify-content:space-between; align-items:center; height:36px;}
+  .utility .right{display:flex; gap:18px; align-items:center;}
+  .utility button.linklike{background:none; border:none; color:rgba(255,255,255,.72); font-family:'IBM Plex Mono', monospace; font-size:12px;}
+  .utility button.linklike:hover{color:var(--gold-light);}
+  .lang-switch{display:flex; gap:8px;}
+  .lang-switch button{background:none; border:none; color:rgba(255,255,255,.55); font-family:'IBM Plex Mono', monospace; font-size:12px;}
+  .lang-switch button.active{color:var(--gold-light); font-weight:600;}
+
+  /* ===== Header ===== */
+  header.main{background:var(--white); border-bottom:1px solid var(--line);}
+  .header-inner{display:flex; align-items:center; justify-content:space-between; padding:22px 0; gap:20px;}
+  .brand{display:flex; align-items:center; gap:14px; flex-shrink:0;}
+  .seal{width:46px; height:46px; border-radius:50%; border:1.5px solid var(--gold); display:flex; align-items:center; justify-content:center; font-family:'Fraunces', serif; font-weight:600; color:var(--gold); font-size:20px; flex-shrink:0;}
+  .brand-text .name{font-family:'Fraunces', serif; font-size:26px; font-weight:700; color:var(--navy); letter-spacing:.01em;}
+  .brand-text .tagline{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--muted); letter-spacing:.05em; text-transform:uppercase; margin-top:2px;}
+  .header-actions{display:flex; align-items:center; gap:14px;}
+  .search-box{display:flex; align-items:center; gap:8px; border:1px solid var(--line); border-radius:20px; padding:8px 16px; font-size:13px; color:var(--muted); min-width:240px;}
+  .search-box input{border:none; outline:none; background:none; font-family:'Inter'; font-size:13px; width:100%; color:var(--ink);}
+  .search-box button{background:none; border:none; color:var(--muted); font-size:15px; line-height:1;}
+  .btn{font-size:13px; font-weight:600; padding:9px 16px; border-radius:20px; border:1px solid var(--navy); background:var(--navy); color:var(--white); white-space:nowrap;}
+  .btn.ghost{background:none; color:var(--navy);}
+  .btn.danger{background:var(--danger); border-color:var(--danger);}
+  .btn.small{padding:6px 12px; font-size:12px;}
+  .menu-toggle{display:none; background:none; border:1px solid var(--line); border-radius:4px; padding:8px 10px;}
+  .menu-toggle span{display:block; width:18px; height:2px; background:var(--navy); margin:4px 0;}
+
+  /* ===== Nav ===== */
+  nav.categories{background:var(--navy);}
+  nav.categories ul{display:flex; list-style:none; gap:2px; overflow-x:auto;}
+  nav.categories a{display:block; padding:14px 18px; color:rgba(255,255,255,.82); font-size:13.5px; font-weight:600; letter-spacing:.01em; white-space:nowrap; border-bottom:2px solid transparent; cursor:pointer;}
+  nav.categories a:hover, nav.categories a.active{color:var(--white); border-bottom-color:var(--gold);}
+
+  /* ===== Ticker ===== */
+  .ticker{background:var(--gold); color:var(--navy);}
+  .ticker .wrap{display:flex; align-items:center; height:38px; gap:14px;}
+  .ticker-label{font-family:'IBM Plex Mono', monospace; font-size:11px; font-weight:700; letter-spacing:.1em; background:var(--navy); color:var(--gold-light); padding:4px 10px; border-radius:2px; flex-shrink:0;}
+  .ticker-track{overflow:hidden; flex:1;}
+  .ticker-items{display:flex; gap:48px; white-space:nowrap; animation:scroll-left 32s linear infinite;}
+  .ticker-items span{font-size:13px; font-weight:600;}
+  @keyframes scroll-left{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* ===== Hero ===== */
+  .hero-section{padding:36px 0 8px;}
+  .hero-grid{display:grid; grid-template-columns:1.7fr 1fr; gap:32px;}
+  .hero-main{position:relative; border-radius:var(--radius); overflow:hidden; background:var(--navy); min-height:420px;}
+  .hero-main img{width:100%; height:420px; opacity:.82;}
+  .hero-overlay{position:absolute; left:0; right:0; bottom:0; padding:28px 30px; background:linear-gradient(0deg, rgba(18,35,63,.96) 10%, rgba(18,35,63,0) 100%);}
+  .hero-overlay .eyebrow{color:var(--gold-light);}
+  .hero-overlay h1{color:var(--white); font-size:32px; margin-top:10px; max-width:640px;}
+  .hero-overlay .meta{color:rgba(255,255,255,.6); font-family:'IBM Plex Mono', monospace; font-size:12px; margin-top:12px;}
+  .hero-side{display:flex; flex-direction:column;}
+  .side-item{display:flex; gap:14px; padding:16px 0; border-bottom:1px solid var(--line); cursor:pointer;}
+  .side-item:first-child{padding-top:0;}
+  .side-item img{width:96px; height:72px; border-radius:var(--radius); flex-shrink:0;}
+  .side-item .txt h3{font-size:15px; margin-top:6px; line-height:1.32;}
+  .side-item .txt .time{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--muted); margin-top:6px; display:block;}
+
+  /* ===== Section heading ===== */
+  .section-head{display:flex; align-items:center; gap:16px; margin:52px 0 26px;}
+  .section-head .mark{width:34px; height:34px; border-radius:50%; border:1.5px solid var(--gold); display:flex; align-items:center; justify-content:center; color:var(--gold); font-family:'Fraunces', serif; font-size:15px; flex-shrink:0;}
+  .section-head h2{font-size:22px;}
+  .section-head .rule{flex:1; height:1px; background:var(--line);}
+  .empty-note{font-size:14px; color:var(--muted); padding:20px 0;}
+
+  /* ===== Article grid ===== */
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+  .card{background:var(--white); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column; cursor:pointer;}
+  .card img{width:100%; height:170px;}
+  .card .body{padding:18px;}
+  .card h3{font-size:17px; margin-top:10px; line-height:1.32;}
+  .card .foot{display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--muted);}
+
+  /* ===== Two column ===== */
+  .split{display:grid; grid-template-columns:1fr 340px; gap:40px; margin-top:52px;}
+  .analysis-item{display:flex; gap:20px; padding:22px 0; border-bottom:1px solid var(--line); cursor:pointer;}
+  .analysis-item:first-child{padding-top:0;}
+  .analysis-item img{width:150px; height:110px; border-radius:var(--radius); flex-shrink:0;}
+  .analysis-item h3{font-size:18px; margin-top:8px;}
+  .analysis-item p{font-size:13.5px; color:var(--muted); margin-top:8px; line-height:1.5;}
+  .most-read{background:var(--navy); border-radius:var(--radius); padding:26px; align-self:start;}
+  .most-read h2{color:var(--white); font-size:19px; margin-bottom:6px;}
+  .most-read .sub{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--gold-light); text-transform:uppercase; letter-spacing:.08em;}
+  .rank-item{display:flex; gap:14px; padding:16px 0; border-bottom:1px solid rgba(255,255,255,.12); cursor:pointer;}
+  .rank-item:last-child{border-bottom:none;}
+  .rank-num{font-family:'Fraunces', serif; font-size:26px; color:var(--gold); font-weight:600; width:34px; flex-shrink:0;}
+  .rank-item h4{color:var(--white); font-size:14px; font-weight:600; line-height:1.35; font-family:'Inter';}
+  .rank-item .time{font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:rgba(255,255,255,.45); margin-top:6px; display:block;}
+
+  /* ===== Article reader overlay ===== */
+  .reader-overlay{position:fixed; inset:0; background:rgba(18,35,63,.55); display:none; align-items:flex-start; justify-content:center; padding:40px 20px; overflow-y:auto; z-index:50;}
+  .reader-overlay.open{display:flex;}
+  .reader-box{background:var(--white); max-width:720px; width:100%; border-radius:var(--radius); padding:36px; position:relative;}
+  .reader-box .close-btn{position:absolute; top:18px; right:18px; background:none; border:none; font-size:22px; color:var(--muted);}
+  .reader-box img{width:100%; height:280px; border-radius:var(--radius); margin-top:18px;}
+  .reader-box h1{font-size:28px; margin-top:16px;}
+  .reader-box .meta{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--muted); margin-top:10px;}
+  .reader-box .content{font-size:15px; margin-top:20px; line-height:1.7; color:#2b2b2b; white-space:pre-line;}
+
+  /* ===== Search results ===== */
+  .search-results{display:none;}
+  .search-results.open{display:block;}
+  .search-results .result-row{display:flex; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); cursor:pointer;}
+  .search-results .result-row img{width:90px; height:66px; border-radius:var(--radius); flex-shrink:0;}
+  .search-results .result-row h3{font-size:16px;}
+
+  /* ===== Footer ===== */
+  footer{background:var(--navy-2); color:rgba(255,255,255,.7); margin-top:70px;}
+  .footer-top{padding:50px 0 30px; display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:30px; border-bottom:1px solid rgba(255,255,255,.12);}
+  .footer-brand .brand-text .name{color:var(--white);}
+  .footer-brand p{font-size:13px; margin-top:14px; line-height:1.6; color:rgba(255,255,255,.55); max-width:280px;}
+  footer h4{color:var(--white); font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:16px;}
+  footer ul{list-style:none;}
+  footer ul li{margin-bottom:10px; font-size:13.5px;}
+  footer ul a:hover{color:var(--gold-light);}
+  .footer-bottom{display:flex; justify-content:space-between; align-items:center; padding:20px 0; font-size:12px; color:rgba(255,255,255,.45); font-family:'IBM Plex Mono', monospace;}
+
+  /* ===== Admin panel ===== */
+  #adminView{display:none; background:var(--paper); min-height:60vh;}
+  .admin-topbar{background:var(--navy); color:var(--white); padding:18px 0;}
+  .admin-topbar .wrap{display:flex; justify-content:space-between; align-items:center;}
+  .admin-topbar .title{font-family:'Fraunces', serif; font-size:20px;}
+  .admin-topbar .who{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--gold-light);}
+  .admin-body{padding:36px 0 60px;}
+  .admin-grid{display:grid; grid-template-columns:1fr 1.3fr; gap:32px; align-items:start;}
+  .panel{background:var(--white); border:1px solid var(--line); border-radius:var(--radius); padding:26px;}
+  .panel h3{font-size:18px; margin-bottom:18px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block; font-size:12.5px; font-weight:600; color:var(--navy); margin-bottom:6px; font-family:'IBM Plex Mono', monospace; text-transform:uppercase; letter-spacing:.04em;}
+  .field input, .field select, .field textarea{width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:4px; font-family:'Inter'; font-size:14px; color:var(--ink); background:var(--paper);}
+  .field textarea{resize:vertical; min-height:90px;}
+  .checkbox-field{display:flex; align-items:center; gap:8px;}
+  .checkbox-field input{width:auto;}
+  .form-actions{display:flex; gap:10px; margin-top:6px;}
+  .admin-table{width:100%; border-collapse:collapse; font-size:13.5px;}
+  .admin-table th{text-align:left; font-family:'IBM Plex Mono', monospace; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); padding:10px 8px; border-bottom:1px solid var(--line);}
+  .admin-table td{padding:12px 8px; border-bottom:1px solid var(--line); vertical-align:middle;}
+  .admin-table td.title-cell{max-width:260px;}
+  .admin-table .row-actions{display:flex; gap:8px;}
+  .tag-pill{display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:10.5px; background:var(--paper); border:1px solid var(--line); color:var(--navy); padding:3px 8px; border-radius:12px;}
+  .login-box{max-width:360px; margin:70px auto; background:var(--white); border:1px solid var(--line); padding:36px; border-radius:var(--radius);}
+  .login-box h2{font-size:22px; margin-bottom:8px;}
+  .login-box .hint{font-size:12.5px; color:var(--muted); margin-bottom:22px; line-height:1.5;}
+  .login-error{color:var(--danger); font-size:13px; margin-top:10px; display:none;}
+  .toast{position:fixed; bottom:24px; right:24px; background:var(--navy); color:var(--white); padding:14px 20px; border-radius:4px; font-size:13.5px; box-shadow:0 8px 24px rgba(0,0,0,.2); display:none; z-index:80;}
+  .toast.show{display:block;}
+
+  @media (max-width: 880px){
+    .hero-grid, .split, .footer-top, .admin-grid{grid-template-columns:1fr;}
+    .grid-3{grid-template-columns:1fr;}
+    .search-box{display:none;}
+    .menu-toggle{display:block;}
+    nav.categories ul{display:none;}
+    nav.categories ul.open{display:flex; flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ PUBLIC SITE ============ -->
+<div id="publicView">
+
+  <div class="utility">
+    <div class="wrap">
+      <span id="clock">Bakı, 11 Avqust 2026, Çərşənbə</span>
+      <div class="right">
+        <span>Qaynar xətt: (012) 000 00 00</span>
+        <button class="linklike" id="openAdminBtn">Admin panel</button>
+        <div class="lang-switch">
+          <button class="active">AZ</button>
+          <button>RU</button>
+          <button>EN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="main">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <div class="seal">§</div>
+        <div class="brand-text">
+          <div class="name">Ədalət Xəbər</div>
+          <div class="tagline">Ədliyyə Nazirliyinin rəsmi xəbər portalı</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="search-box">
+          <span>⌕</span>
+          <input type="text" id="searchInput" placeholder="Xəbər axtar..." aria-label="Xəbər axtar">
+          <button id="searchClear" title="Təmizlə" style="display:none;">✕</button>
+        </div>
+        <button class="menu-toggle" aria-label="Menyu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="categories">
+    <div class="wrap">
+      <ul id="cat-list"></ul>
+    </div>
+  </nav>
+
+  <div class="ticker">
+    <div class="wrap">
+      <span class="ticker-label">Son xəbər</span>
+      <div class="ticker-track">
+        <div class="ticker-items" id="tickerItems"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search results (shown instead of home sections when searching) -->
+  <section class="wrap search-results" id="searchResults">
+    <div class="section-head" style="margin-top:36px;">
+      <div class="mark">⌕</div>
+      <h2 id="searchResultsTitle">Axtarış nəticələri</h2>
+      <div class="rule"></div>
+    </div>
+    <div id="searchResultsList"></div>
+  </section>
+
+  <!-- Home content -->
+  <div id="homeContent">
+    <section class="hero-section">
+      <div class="wrap hero-grid">
+        <div class="hero-main" id="heroMain"></div>
+        <div class="hero-side" id="heroSide"></div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="section-head">
+        <div class="mark">§</div>
+        <h2 id="gridTitle">Son xəbərlər</h2>
+        <div class="rule"></div>
+      </div>
+      <div class="grid-3" id="newsGrid"></div>
+    </section>
+
+    <section class="wrap">
+      <div class="split">
+        <div>
+          <div class="section-head" style="margin-top:0;">
+            <div class="mark">§</div>
+            <h2>Analitika</h2>
+            <div class="rule"></div>
+          </div>
+          <div id="analysisList"></div>
+        </div>
+
+        <aside class="most-read">
+          <span class="sub">Bu həftə</span>
+          <h2>Ən çox oxunanlar</h2>
+          <div id="mostReadList"></div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="wrap footer-top">
+      <div class="footer-brand">
+        <div class="brand-text"><div class="name">Ədalət Xəbər</div></div>
+        <p>Ədliyyə sistemində baş verən hadisələr, qanunvericilik yenilikləri və vətəndaşlar üçün faydalı hüquqi məlumatlar üzrə rəsmi xəbər mənbəyi.</p>
+      </div>
+      <div>
+        <h4>Bölmələr</h4>
+        <ul id="footerCats"></ul>
+      </div>
+      <div>
+        <h4>Portal</h4>
+        <ul>
+          <li><a href="#">Haqqımızda</a></li>
+          <li><a href="#">Əlaqə</a></li>
+          <li><a href="#">Vətəndaşların qəbulu</a></li>
+          <li><a href="#">Elektron xidmətlər</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Əlaqə</h4>
+        <ul>
+          <li>Qaynar xətt: (012) 000 00 00</li>
+          <li>info@edalet-xeber.gov.az</li>
+          <li>Bakı şəhəri</li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 Ədalət Xəbər. Bütün hüquqlar qorunur.</span>
+      <span>Layihə nümunəsidir — istehsalat mühiti üçün deyil</span>
+    </div>
+  </footer>
+</div>
+
+<!-- Article reader -->
+<div class="reader-overlay" id="readerOverlay">
+  <div class="reader-box">
+    <button class="close-btn" id="readerClose">✕</button>
+    <span class="eyebrow" id="readerCat"></span>
+    <h1 id="readerTitle"></h1>
+    <div class="meta" id="readerMeta"></div>
+    <img id="readerImg" src="" alt="">
+    <div class="content" id="readerContent"></div>
+  </div>
+</div>
+
+<!-- ============ ADMIN PANEL ============ -->
+<div id="adminView">
+
+  <!-- Login gate -->
+  <div id="adminLogin">
+    <div class="utility"><div class="wrap"><span>Admin girişi</span><button class="linklike" id="backToSiteFromLogin">← Sayta qayıt</button></div></div>
+    <div class="wrap">
+      <div class="login-box">
+        <h2>Admin panelinə giriş</h2>
+        <p class="hint">Nümunə üçün: istifadəçi adı <strong>admin</strong>, şifrə <strong>admin123</strong>. Qeyd: bu, yalnız front-end nümayişdir — real layihədə giriş server tərəfində yoxlanılmalıdır, şifrə heç vaxt kodun içində saxlanılmamalıdır.</p>
+        <div class="field"><label>İstifadəçi adı</label><input type="text" id="loginUser"></div>
+        <div class="field"><label>Şifrə</label><input type="password" id="loginPass"></div>
+        <button class="btn" id="loginSubmit" style="width:100%;">Daxil ol</button>
+        <div class="login-error" id="loginError">İstifadəçi adı və ya şifrə yanlışdır.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin dashboard -->
+  <div id="adminDashboard" style="display:none;">
+    <div class="admin-topbar">
+      <div class="wrap">
+        <span class="title">Admin panel — Ədalət Xəbər</span>
+        <div style="display:flex; align-items:center; gap:16px;">
+          <span class="who">admin olaraq daxilsiniz</span>
+          <button class="btn ghost small" id="backToSiteBtn" style="border-color:rgba(255,255,255,.4); color:#fff;">Sayta qayıt</button>
+          <button class="btn danger small" id="logoutBtn">Çıxış</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap admin-body">
+      <div class="admin-grid">
+        <div class="panel">
+          <h3 id="formTitle">Yeni xəbər əlavə et</h3>
+          <form id="newsForm">
+            <input type="hidden" id="editId">
+            <div class="field"><label>Başlıq</label><input type="text" id="fTitle" required></div>
+            <div class="field"><label>Kateqoriya</label><select id="fCategory"></select></div>
+            <div class="field"><label>Şəkil URL</label><input type="text" id="fImage" placeholder="https://..."></div>
+            <div class="field"><label>Qısa təsvir</label><textarea id="fSummary" rows="2" required></textarea></div>
+            <div class="field"><label>Tam mətn</label><textarea id="fContent" rows="5" required></textarea></div>
+            <div class="field checkbox-field"><input type="checkbox" id="fHero"><label style="margin:0;">Əsas səhifədə ön plana çıxar (hero)</label></div>
+            <div class="form-actions">
+              <button type="submit" class="btn" id="submitBtn">Xəbəri dərc et</button>
+              <button type="button" class="btn ghost" id="cancelEditBtn" style="display:none;">Ləğv et</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h3>Bütün xəbərlər (<span id="newsCount">0</span>)</h3>
+          <div class="field" style="margin-bottom:14px;">
+            <input type="text" id="adminSearch" placeholder="Admin siyahısında axtar...">
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="admin-table">
+              <thead><tr><th>Başlıq</th><th>Kateqoriya</th><th>Baxış</th><th></th></tr></thead>
+              <tbody id="adminTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
